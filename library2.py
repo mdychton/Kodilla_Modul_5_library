@@ -1,9 +1,7 @@
 import random
 from datetime import datetime
 
-# ==============================
-# 🎬 KLASA BAZOWA: Movie
-# ==============================
+
 
 # Tworzę klasę Movie, bo film i serial mają wspólne cechy
 # (tytuł, rok, gatunek, liczba odtworzeń)
@@ -23,9 +21,7 @@ class Movie:
         return f"{self.title} ({self.year})"
 
 
-# ==============================
-# 📺 KLASA Series (dziedziczenie)
-# ==============================
+
 
 # Serial dziedziczy po Movie (bo ma te same podstawowe cechy)
 # Dodajemy tylko sezon i odcinek
@@ -41,17 +37,12 @@ class Series(Movie):
         return f"{self.title} S{self.season:02d}E{self.episode:02d}"
 
 
-# ==============================
-# 📚 BIBLIOTEKA
-# ==============================
+
 
 # Jedna lista na wszystko (filmy i seriale razem)
 library = []
 
 
-# ==============================
-# ➕ FUNKCJE DODAWANIA
-# ==============================
 
 def add_movie(title, year, genre):
     # dodaje film do biblioteki
@@ -71,9 +62,9 @@ def add_season(title, year, genre, season, episodes_count):
         add_series(title, year, genre, season, episode)
 
 
-# ==============================
-# 🔍 FUNKCJE OPERUJĄCE NA DANYCH
-# ==============================
+
+# FUNKCJE OPERUJĄCE NA DANYCH
+
 
 def get_movies():
     # filtruję tylko filmy (bez seriali)
@@ -111,11 +102,11 @@ def generate_views():
 
 def generate_views_10_times():
     # uruchamiam generate_views 10 razy
-    for _ in range(10):
+    for _ in range(100):
         generate_views()
 
 
-def top_titles(n, content_type=None):
+def top_titles(n, content_type=None):    #argument content_type, jest opcjonalny (w senie jak go nie podam przy wywolywaniu funcji to będzie None) i służy do określenia czy chcę tylko filmy, tylko seriale czy wszystko
     # wybór typu treści
     if content_type == "movie":
         filtered = get_movies()
@@ -132,7 +123,7 @@ def top_titles(n, content_type=None):
 
 
 # ==============================
-# 📊 FUNKCJA LICZĄCA ODCINKI
+# FUNKCJA LICZĄCA ODCINKI
 # ==============================
 
 def count_episodes(title):
@@ -144,8 +135,8 @@ def count_episodes(title):
     return count
 
 
-# ==============================
-# ▶️ GŁÓWNY PROGRAM
+
+# GŁÓWNY PROGRAM
 # ==============================
 
 print("Biblioteka filmów")
@@ -153,9 +144,13 @@ print("Biblioteka filmów")
 # dodaję dane
 add_movie("Pulp Fiction", 1994, "Crime")
 add_movie("Inception", 2010, "Sci-Fi")
+add_movie("The Matrix", 1999, "Sci-Fi")
+add_movie("The Godfather", 1972, "Crime")
 
 add_season("The Simpsons", 1989, "Animation", 1, 5)
 add_season("Breaking Bad", 2008, "Drama", 1, 3)
+add_season("Stranger Things", 2016, "Sci-Fi", 1, 4)
+add_season("Game of Thrones", 2011, "Fantasy", 1, 6)
 
 # generuję odtworzenia
 generate_views_10_times()
@@ -166,7 +161,7 @@ today = datetime.now().strftime("%d.%m.%Y")
 print(f"\nNajpopularniejsze filmy i seriale dnia {today}:\n")
 
 # top 3
-top = top_titles(3)
+top = top_titles(3)                                                 #czyki jakbym tutaj dodal 3,"movie" to by mi wyswietlilo tylko filmy  
 
 for item in top:
     print(item, "| odtworzenia:", item.plays)
