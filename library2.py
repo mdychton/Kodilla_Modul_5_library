@@ -156,7 +156,7 @@ add_season("Game of Thrones", 2011, "Fantasy", 1, 6)
 generate_views_10_times()
 
 # aktualna data
-today = datetime.now().strftime("%d.%m.%Y")
+today = datetime.now().strftime("%d.%m.%Y")             #(to NIE jest string, tylko obiekt daty).strftime() zamień tę datę na tekst według wzoru”
 
 print(f"\nNajpopularniejsze filmy i seriale dnia {today}:\n")
 
